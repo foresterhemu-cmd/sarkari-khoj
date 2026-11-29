@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sarkari Khoj: Government jobs across India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--surface:#fff;--ink:#12204a;--muted:#59657f;--line:#dbe1ef;--hero:#10245b;--saf:#f58220;--saf-s:#fff0e0;--grn:#13795b;--grn-s:#e2f5ee;--red:#c4311f;--red-s:#fde8e5;--on-bg:#10245b;--on-fg:#fff;--focus:#2b59e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1224;--surface:#151d38;--ink:#e9edf9;--muted:#9aa6c6;--line:#27315a;--hero:#0a1744;--saf:#ff9a3d;--saf-s:#3a2713;--grn:#3ecf9e;--grn-s:#12342b;--red:#ff7b68;--red-s:#3d1b17;--on-bg:#ff9a3d;--on-fg:#1a1200;--focus:#7aa2ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1224;--surface:#151d38;--ink:#e9edf9;--muted:#9aa6c6;--line:#27315a;--hero:#0a1744;--saf:#ff9a3d;--saf-s:#3a2713;--grn:#3ecf9e;--grn-s:#12342b;--red:#ff7b68;--red-s:#3d1b17;--on-bg:#ff9a3d;--on-fg:#1a1200;--focus:#7aa2ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 "Hind",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1rem}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;border-top:6px solid;border-image:linear-gradient(90deg,#f58220 0 33.3%,#fff 33.3% 66.6%,#138808 66.6%) 1;padding:1.5rem 0 2rem}
+.brand{font:800 1.1rem "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.01em;opacity:.95}
+h1{font:800 clamp(2rem,6vw,3.5rem)/1.05 "Bricolage Grotesque",system-ui,sans-serif;margin:1.2rem 0 .6rem;max-width:18ch;text-wrap:balance}
+.sub{margin:0 0 1.4rem;max-width:44ch;color:#d5dcf3}
+.stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.stats b{display:block;font:800 clamp(1.8rem,5vw,2.6rem)/1 "Bricolage Grotesque",system-ui,sans-serif;color:#ffb066}
+.stats span{font-size:.9rem;color:#d5dcf3}
+.search{display:flex;gap:.6rem;flex-wrap:wrap}
+.search input{flex:1 1 16rem;min-width:0;font:inherit;font-size:1.05rem;padding:.85rem 1rem;border:2px solid transparent;border-radius:.6rem;background:#fff;color:#12204a}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1rem "Hind",system-ui,sans-serif;padding:.8rem 1.1rem;border-radius:.6rem;border:0;background:var(--saf);color:#1a1200;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.6;cursor:wait}
+main{padding:1.4rem 0 2rem}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.chip,.sel{font:500 .95rem "Hind",system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--on-bg);color:var(--on-fg);border-color:var(--on-bg)}
+.sel{border-radius:.5rem;padding:.4rem .6rem}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:var(--muted);margin:1rem 0 .6rem}
+.row{display:grid;grid-template-columns:5rem 1fr auto;gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.9rem 1rem;margin-bottom:.6rem}
+.due{text-align:center;border-radius:.5rem;padding:.45rem .2rem;line-height:1.1}
+.due b{display:block;font:800 1.9rem "Bricolage Grotesque",system-ui,sans-serif}
+.due span{font-size:.75rem}
+.due.hot{background:var(--red-s);color:var(--red)}
+.due.warm{background:var(--saf-s);color:var(--saf)}
+.due.ok{background:var(--grn-s);color:var(--grn)}
+.row h3{margin:0;font:600 1.05rem/1.3 "Hind",system-ui,sans-serif;color:var(--muted)}
+.row p{margin:.1rem 0 .4rem;font:600 1.12rem/1.3 "Bricolage Grotesque","Hind",system-ui,sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;font-size:.82rem}
+.tags i{font-style:normal;border:1px solid var(--line);border-radius:.35rem;padding:.05rem .45rem;color:var(--muted)}
+.tags i.new{background:var(--grn-s);color:var(--grn);border-color:transparent;font-weight:600}
+.tags i.vac{color:var(--ink);font-weight:600}
+.acts{display:flex;flex-direction:column;gap:.4rem;align-items:stretch;text-align:center}
+.acts a,.acts button{font:500 .9rem "Hind",system-ui,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:.45rem;padding:.35rem .7rem;text-decoration:none;cursor:pointer}
+.acts a{background:var(--on-bg);color:var(--on-fg);border-color:var(--on-bg)}
+.acts button[aria-pressed="true"]{background:var(--saf-s);color:var(--saf);border-color:var(--saf)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:.7rem;padding:1.6rem;text-align:center}
+.ai{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin-bottom:1rem}
+.ai summary{font-weight:600;cursor:pointer}
+.ai textarea{width:100%;min-height:5rem;margin:.7rem 0;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink)}
+#out{white-space:pre-wrap;margin-top:.7rem}
+footer{border-top:1px solid var(--line);padding:1.2rem 0 2rem;color:var(--muted);font-size:.92rem}
+footer h2{font:600 1rem "Hind",system-ui,sans-serif;color:var(--ink);margin:0 0 .5rem}
+footer a{color:var(--ink);margin-right:1rem;display:inline-block}
+@media (max-width:620px){.row{grid-template-columns:4.2rem 1fr}.acts{grid-column:1/-1;flex-direction:row}.acts>*{flex:1}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="brand">Sarkari Khoj</div>
+  <h1>Every government job in India, one search away</h1>
+  <p class="sub">Central, state, PSU, bank, railway and defence notifications, sorted by how soon they close. Last updated <span id="upd"></span>.</p>
+  <div class="stats">
+    <div><b id="s1">0</b><span>open notifications</span></div>
+    <div><b id="s2">0</b><span>vacancies listed</span></div>
+    <div><b id="s3">0</b><span>close within 7 days</span></div>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Try “railway apprentice”, “SBI”, “Tamil Nadu”, “ITI”" aria-label="Search jobs by organisation, post, state or qualification" autocomplete="off">
+    <a id="gbtn" class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=government+jobs+India+recruitment+notification+2026">Search all of Google</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+  <div class="bar" id="chips" role="group" aria-label="Job category"></div>
+  <div class="bar">
+    <select class="sel" id="st" aria-label="State"></select>
+    <select class="sel" id="ql" aria-label="Qualification"></select>
+    <select class="sel" id="sort" aria-label="Sort">
+      <option value="soon">Closing soonest</option>
+      <option value="new">Newest first</option>
+      <option value="vac">Most vacancies</option>
+    </select>
+    <button class="chip" id="wk" type="button" aria-pressed="false">Closing this week</button>
+    <button class="chip" id="sv" type="button" aria-pressed="false">Saved (0)</button>
+  </div>
+  <div class="meta"><span id="count"></span><span>Tap Find notification to search Google for the official PDF.</span></div>
+  <div id="list"></div>
+</main>
+
+<footer><div class="wrap">
+  <h2>Check live feeds and official portals for anything newer</h2>
+  <div>
+    <a href="https://www.freejobalert.com/latest-notifications/" target="_blank" rel="noopener">FreeJobAlert latest</a>
+    <a href="https://www.indgovtjobs.in/2015/10/Government-Jobs.html" target="_blank" rel="noopener">IndGovtJobs</a>
+    <a href="https://www.employmentnews.gov.in" target="_blank" rel="noopener">Employment News</a>
+    <a href="https://www.ncs.gov.in" target="_blank" rel="noopener">National Career Service</a>
+    <a href="https://upsc.gov.in" target="_blank" rel="noopener">UPSC</a>
+    <a href="https://ssc.gov.in" target="_blank" rel="noopener">SSC</a>
+    <a href="https://www.ibps.in" target="_blank" rel="noopener">IBPS</a>
+    <a href="https://www.rrbcdg.gov.in" target="_blank" rel="noopener">RRB</a>
+  </div>
+  <p>New notifications are added automatically every few minutes, and expired posts disappear on their own. Always confirm dates, age limits and eligibility in the official notification before applying.</p>
+</div></footer>
+
+<script type="module">
+const D=await fetch("jobs.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({jobs:[]}));
+const J=D.jobs.map(j=>[j.org,j.post,j.vacancies,j.last_date,j.category,j.state,j.qualifications||[],j.posted||"",j.url||""]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+const jobs=J.map(([org,post,vac,last,cat,st,q,p,url],i)=>({i,key:org+"|"+post,org,post,vac,last,cat,st,q,p,url,d:Math.round((new Date(last+"T00:00:00")-today)/864e5)})).filter(j=>j.d>=0);
+let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem("sk-saved")||"[]"))}catch(e){}
+const persist=()=>{try{localStorage.setItem("sk-saved",JSON.stringify([...saved]))}catch(e){}};
+let cat="All",week=false,onlySaved=false;
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const gl=t=>"https://www.google.com/search?q="+encodeURIComponent(t);
+
+function count(el,to){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=to.toLocaleString("en-IN");return}
+  let s=null;const f=t=>{s=s||t;const p=Math.min((t-s)/900,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString("en-IN");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+}
+$("#upd").textContent=D.updated?new Date(D.updated).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"";
+count($("#s1"),jobs.length);
+count($("#s2"),jobs.reduce((a,j)=>a+(j.vac||0),0));
+count($("#s3"),jobs.filter(j=>j.d<=7).length);
+
+const cats=["All",...new Set(jobs.map(j=>j.cat))];
+$("#chips").innerHTML=cats.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c==="All"}">${esc(c)}</button>`).join("");
+$("#st").innerHTML='<option value="">All states</option>'+[...new Set(jobs.map(j=>j.st).filter(s=>s!=="All India"))].sort().map(s=>`<option>${esc(s)}</option>`).join("");
+$("#ql").innerHTML='<option value="">Any qualification</option>'+["Up to 12th","ITI/Diploma","Graduate","Post Graduate","B.Tech/B.E"].map(s=>`<option>${esc(s)}</option>`).join("");
+
+function list(){
+  const t=$("#q").value.trim().toLowerCase(),st=$("#st").value,ql=$("#ql").value,s=$("#sort").value;
+  const a=jobs.filter(j=>(cat==="All"||j.cat===cat)&&(!st||j.st===st||j.st==="All India")&&(!ql||j.q.includes(ql))&&(!week||j.d<=7)&&(!onlySaved||saved.has(j.key))&&(!t||t.split(/\s+/).every(w=>(j.org+" "+j.post+" "+j.st+" "+j.cat+" "+j.q.join(" ")).toLowerCase().includes(w))));
+  a.sort(s==="soon"?(x,y)=>x.d-y.d:s==="new"?(x,y)=>(y.p||"0").localeCompare(x.p||"0")||x.d-y.d:(x,y)=>(y.vac||0)-(x.vac||0));
+  return a;
+}
+function render(){
+  const a=list(),t=$("#q").value.trim();
+  $("#gbtn").href=gl((t||"latest")+" government jobs India recruitment notification 2026");
+  $("#count").textContent="Showing "+a.length+" of "+jobs.length+" open notifications";
+  $("#sv").textContent="Saved ("+saved.size+")";
+  $("#list").innerHTML=a.length?a.map(j=>{
+    const u=j.d<=3?"hot":j.d<=7?"warm":"ok",fresh=j.p&&(today-new Date(j.p+"T00:00:00"))/864e5<=5;
+    return `<article class="row"><div class="due ${u}"><b>${j.d===0?"Today":j.d}</b><span>${j.d===0?"last day":j.d===1?"day left":"days left"}</span></div>
+<div><h3>${esc(j.org)}</h3><p>${esc(j.post)}</p><div class="tags">${fresh?'<i class="new">New</i>':""}<i class="vac">${j.vac?j.vac.toLocaleString("en-IN")+(j.vac===1?" post":" posts"):"Posts: see notification"}</i><i>Apply by ${fmt(j.last)}</i><i>${esc(j.st)}</i><i>${esc(j.cat)}</i>${j.q.map(x=>`<i>${esc(x)}</i>`).join("")}</div></div>
+<div class="acts"><a href="${j.url&&/^https:/.test(j.url)?esc(j.url):gl(j.org+" "+j.post+" recruitment 2026 official notification")}" target="_blank" rel="noopener">Find notification</a><button type="button" data-i="${j.i}" aria-pressed="${saved.has(j.key)}">${saved.has(j.key)?"Saved":"Save"}</button></div></article>`}).join("")
+  :`<div class="empty"><p><b>No match in this list.</b></p><p>Not every notification is here. Search the whole web for “${esc(t||"government jobs")}” instead.</p><a class="btn" href="${gl((t||"latest")+" government jobs India recruitment notification 2026")}" target="_blank" rel="noopener">Search all of Google</a></div>`;
+}
+$("#list").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const k=J[b.dataset.i][0]+"|"+J[b.dataset.i][1];saved.has(k)?saved.delete(k):saved.add(k);persist();render()});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;[...$("#chips").children].forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("#wk").onclick=e=>{week=!week;e.currentTarget.setAttribute("aria-pressed",week);render()};
+$("#sv").onclick=e=>{onlySaved=!onlySaved;e.currentTarget.setAttribute("aria-pressed",onlySaved);render()};
+["#q","#st","#ql","#sort"].forEach(s=>$(s).addEventListener("input",render));
+render();
+
+</script>
+</body>
+</html>

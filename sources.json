@@ -1,0 +1,6 @@
+{
+  "sources": [
+    {"name": "Govt Jobs Blog (example, unverified: check its terms before enabling)", "url": "https://govtjobsblog.in/feed", "enabled": false, "max_items": 60},
+    {"name": "Govt Jobs Diary (example, unverified: check its terms before enabling)", "url": "https://govtjobsdiary.com/feed", "enabled": false, "max_items": 60}
+  ]
+}
